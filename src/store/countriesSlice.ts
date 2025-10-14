@@ -1,6 +1,5 @@
-import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type { PayloadAction } from '@reduxjs/toolkit';
-import type { Country, CountryCache, Region } from '../types/country';
+import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
+import { Country, CountryCache, Region } from '../types/country';
 import { fetchAllCountries, fetchCountryByCode } from '../services/api';
 
 interface CountriesState {

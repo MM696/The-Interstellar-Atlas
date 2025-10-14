@@ -7,7 +7,7 @@ import RegionFilter from '../components/RegionFilter';
 import Pagination from '../components/Pagination';
 import LoadingGrid from '../components/LoadingGrid';
 import ErrorMessage from '../components/ErrorMessage';
-import type { Country } from '../types/country';
+import { Country } from '../types/country';
 
 const ITEMS_PER_PAGE = 12;
 
