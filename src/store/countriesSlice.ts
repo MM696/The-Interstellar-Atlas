@@ -43,31 +43,40 @@ const saveCacheToLocalStorage = (cache: CountryCache) => {
 export const loadAllCountries = createAsyncThunk(
   'countries/loadAll',
   async (_, { getState }) => {
+    console.log('📦 [Redux] loadAllCountries thunk called');
     const state = getState() as { countries: CountriesState };
     
     // Check if we already have countries loaded
     if (state.countries.allCountries.length > 0) {
+      console.log('✅ [Redux] Countries already loaded in state:', state.countries.allCountries.length);
       return state.countries.allCountries;
     }
     
     // Try to load from localStorage first
+    console.log('💾 [Redux] Checking localStorage for cached countries...');
     const cachedAllCountries = localStorage.getItem('allCountries');
     if (cachedAllCountries) {
       try {
-        return JSON.parse(cachedAllCountries);
-      } catch {
-        // If parsing fails, fetch fresh data
+        const parsed = JSON.parse(cachedAllCountries);
+        console.log('✅ [Redux] Found cached countries in localStorage:', parsed.length);
+        return parsed;
+      } catch (error) {
+        console.warn('⚠️ [Redux] Failed to parse cached countries, fetching fresh data', error);
       }
+    } else {
+      console.log('ℹ️ [Redux] No cached countries found in localStorage');
     }
     
     // Fetch from API
+    console.log('🌐 [Redux] Fetching countries from API...');
     const countries = await fetchAllCountries();
     
     // Save to localStorage for future use
     try {
       localStorage.setItem('allCountries', JSON.stringify(countries));
+      console.log('💾 [Redux] Saved countries to localStorage');
     } catch (error) {
-      console.error('Failed to save countries to localStorage:', error);
+      console.error('❌ [Redux] Failed to save countries to localStorage:', error);
     }
     
     return countries;
@@ -77,15 +86,19 @@ export const loadAllCountries = createAsyncThunk(
 export const loadCountryByCode = createAsyncThunk(
   'countries/loadByCode',
   async (code: string, { getState }) => {
+    console.log(`📦 [Redux] loadCountryByCode thunk called for: ${code}`);
     const state = getState() as { countries: CountriesState };
     
     // Check cache first
     if (state.countries.countryCache[code]) {
+      console.log(`✅ [Redux] Country ${code} found in cache`);
       return state.countries.countryCache[code];
     }
     
     // Fetch from API
+    console.log(`🌐 [Redux] Fetching country ${code} from API...`);
     const country = await fetchCountryByCode(code);
+    console.log(`✅ [Redux] Successfully loaded country: ${country.name?.common || code}`);
     return country;
   }
 );
