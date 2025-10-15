@@ -316,6 +316,21 @@ This project uses the [REST Countries API](https://restcountries.com/):
   - `GET /alpha/{code}` - Fetch country by ISO code
   - `GET /name/{name}` - Search countries by name
 
+## 🐛 Troubleshooting
+
+**Countries not loading?**
+- Check your internet connection
+- REST Countries API might be down (rare)
+- **400 Error**: If you encounter a 400 error, this indicates the REST Countries API is currently down or experiencing issues
+
+**Map not showing?**
+- Check browser console for errors
+- Ensure Leaflet CSS is loaded (check index.html)
+
+**Server won't start?**
+- Make sure Node.js 16+ is installed: `node --version`
+- Delete `node_modules` and run `npm install` again
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

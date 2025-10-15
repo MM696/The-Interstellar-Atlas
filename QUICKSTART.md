@@ -113,6 +113,7 @@ npm run preview
 **Countries not loading?**
 - Check your internet connection
 - REST Countries API might be down (rare)
+- **400 Error**: If you encounter a 400 error, this indicates the REST Countries API is currently down or experiencing issues
 
 **Map not showing?**
 - Check browser console for errors
